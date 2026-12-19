@@ -47,6 +47,17 @@ A separate window that looks like the Spotify app (no tabs, no address bar) and 
 
 Normal Chrome only lets an extension capture a tab after you click it. The shortcut starts this profile with a Chrome switch that lifts that rule for this one extension only.
 
+### Easy install (Windows)
+
+Download **SpotifyStretchSetup.exe** from the [latest release](https://github.com/citrunade/spotify-faster-slower-playback-speed/releases/latest) and run it. It installs for your Windows user only (no admin rights), puts **Spotify Stretch** in the Start menu (and on the desktop if you leave that ticked), and opens it. Sign in to Spotify there once. Needs Google Chrome.
+
+- It brings its own copy of the extension, so nothing else to set up. On every launch it checks the window's profile and puts the extension back if Chrome dropped it (Chrome does that to unpacked extensions when it restarts itself).
+- To remove it: Settings → Apps → Installed apps → **Spotify Stretch** → Uninstall. It asks whether to also delete your sign-in, settings and Recently played list.
+- Windows may warn that the file is from an unknown publisher (it isn't code-signed): choose **More info → Run anyway**.
+- To build it yourself: `powershell -ExecutionPolicy Bypass -File build-installer.ps1` → `dist\SpotifyStretchSetup-<version>.exe`.
+
+### Manual setup (from this folder)
+
 One-time setup:
 1. Run `powershell -ExecutionPolicy Bypass -File setup-app-window.ps1`. It creates the **Spotify Stretch** shortcut (Desktop and Start menu) and a **Spotify Stretch - setup** shortcut.
 2. Open **Spotify Stretch - setup**, go to `chrome://extensions`, turn on **Developer mode**, **Load unpacked** → `C:\SpotifyStretch`. Close that window.
@@ -68,6 +79,7 @@ The extension ID is tied to the folder path: if you move the folder, re-run the 
 | `offscreen.*`, `audio-chain.js` | Captured audio → pitch shift → bass → reverb → speakers |
 | `popup.*` | Settings panel, opened from the speed button in Spotify's player bar |
 | `setup-app-window.ps1` | Creates the app-window shortcuts |
+| `build-installer.ps1`, `installer/` | Builds the one-file Windows installer for the app window (`installer/Setup.cs`, its launcher `installer/launch.ps1`, and the public key that fixes the installed extension's ID) |
 | `lib/SignalsmithStretch.mjs` | Signalsmith Stretch 1.3.2 (MIT, © Geraint Luff / Signalsmith Audio), from npm `signalsmith-stretch` |
 | `icons/` | Extension icons |
 | `store/` | Chrome Web Store listing text and privacy policy |
